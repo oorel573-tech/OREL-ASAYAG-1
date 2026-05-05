@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- saved from url=(0041)file:///C:/Users/oorel/Desktop/index.html -->
+<html lang="he" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OREL ASAYAG | Control Center v35</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent: #dc2626;
+            --bg: #f0f2f5;
+            --card: #ffffff;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100vh;
+            background: var(--bg);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .layout { display: flex; height: 100vh; width: 100vw; flex-direction: row-reverse; }
+
+        /* Sidebar Apps */
+        .ai-sidebar {
+            width: 80px; background: white; border-right: 1px solid #e2e8f0;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 20px 0; gap: 15px; z-index: 100;
+        }
+
+        .app-link {
+            width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;
+            background: white; border-radius: 12px; border: 1px solid #f1f5f9;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: 0.3s;
+        }
+        .app-link img { width: 32px; height: 32px; object-fit: contain; }
+
+        /* Main Content */
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; padding: 10px; overflow: hidden; }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            background: white; padding: 10px 30px; border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03); margin-bottom: 10px;
+        }
+
+        .site-title { font-size: 1.4rem; font-weight: 900; color: var(--primary); }
+        #clock { font-size: 2rem; font-weight: 900; color: var(--accent); }
+
+        .content-split { display: flex; gap: 10px; flex: 1; overflow: hidden; margin-bottom: 10px; }
+
+        /* Right Sidebar (Zmanim, Football, Calendar) */
+        .right-side { width: 280px; display: flex; flex-direction: column; gap: 10px; }
+        .card { background: white; border-radius: 15px; padding: 12px; border: 1px solid #edf2f7; font-size: 0.85rem; }
+
+        /* Middle Section (Chat) */
+        .middle-section { flex: 2; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+        #chat-window {
+            flex: 1; background: white; border-radius: 15px; display: flex; flex-direction: column; 
+            overflow: hidden; border: 1px solid #e2e8f0;
+        }
+        #messages { flex: 1; padding: 15px; overflow-y: auto; background: #fafafa; display: flex; flex-direction: column; gap: 8px; }
+        .msg { max-width: 85%; padding: 10px 15px; border-radius: 12px; font-size: 0.9rem; }
+        .bot { align-self: flex-end; background: #f1f5f9; }
+        .user { align-self: flex-start; background: var(--primary); color: white; }
+
+        .input-area { padding: 10px; background: white; border-top: 1px solid #f1f5f9; display: flex; gap: 8px; }
+        input { flex: 1; padding: 10px; border: 1px solid #e2e8f0; border-radius: 10px; outline: none; }
+        .send-btn { background: var(--primary); color: white; border: none; padding: 0 20px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+
+        /* Left Section (Mini News 14) */
+        .left-section { width: 300px; display: flex; flex-direction: column; gap: 10px; }
+        .news-mini {
+            flex: 1; background: white; border-radius: 15px; border: 2px solid var(--accent);
+            display: flex; flex-direction: column; overflow: hidden; max-height: 400px; margin-top: auto;
+        }
+        .news-header { background: var(--accent); color: white; padding: 6px; font-weight: bold; text-align: center; font-size: 0.8rem; }
+
+        footer {
+            height: 30px; background: #000; color: white; display: flex; align-items: center; 
+            padding: 0 10px; font-weight: bold; font-size: 0.8rem; border-radius: 5px;
+        }
+    </style>
+</head>
+<body onload="start()">
+
+<div class="layout">
+    <aside class="ai-sidebar">
+        <a href="https://gemini.google.com/" target="_blank" class="app-link"><img src="./OREL ASAYAG _ Control Center v35_files/Google_Gemini_logo.svg" alt="Gemini"></a>
+        <a href="https://chatgpt.com/" target="_blank" class="app-link"><img src="./OREL ASAYAG _ Control Center v35_files/ChatGPT_logo.svg" alt="ChatGPT"></a>
+        <a href="https://www.youtube.com/" target="_blank" class="app-link"><img src="./OREL ASAYAG _ Control Center v35_files/Youtube_logo.png" alt="YouTube"></a>
+        <a href="https://open.spotify.com/" target="_blank" class="app-link"><img src="./OREL ASAYAG _ Control Center v35_files/Spotify_logo_without_text.svg" alt="Spotify"></a>
+    </aside>
+
+    <div class="main-wrapper">
+        <header>
+            <div class="site-title">OREL ASAYAG | COMMAND CENTER</div>
+            <div id="clock">16:47:44</div>
+            <div style="font-weight: 900; color: var(--primary); font-size: 0.9rem;">טבריה | אבטחה פעילה ✅</div>
+        </header>
+
+        <div class="content-split">
+            <!-- Right Info -->
+            <div class="right-side">
+                <div class="card">
+                    <div style="text-align:center; font-weight:900; border-bottom:1px solid #eee; margin-bottom:5px;">לוח אור החיים</div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px;">
+                        <div>עלות השחר: 04:08</div><div>הנץ: 05:41</div>
+                        <div>חצות: 12:34</div><div>מנחה: 13:08</div>
+                        <div style="color:var(--accent); font-weight:bold;">שקיעה: 19:28</div>
+                        <div style="color:var(--accent); font-weight:bold;">צ"כ ר"ת: 20:41</div>
+                    </div>
+                </div>
+                <div class="card" style="background:#004794; color:white;">
+                    <div style="font-weight:900;">התאחדות לכדורגל</div>
+                    <a href="https://www.football.org.il/results/league-results/" target="_blank" style="color:white; font-size:0.75rem;">לתוצאות וטבלאות לחץ כאן</a>
+                </div>
+                <div class="card" style="flex:1; overflow:hidden;">
+                    <div id="calendar-mini" style="display:grid; grid-template-columns:repeat(7,1fr); gap:2px; text-align:center; font-size:0.7rem;"><div style="padding:2px; "></div><div style="padding:2px; "></div><div style="padding:2px; "></div><div style="padding:2px; "></div><div style="padding:2px; ">1</div><div style="padding:2px; ">2</div><div style="padding:2px; ">3</div><div style="padding:2px; ">4</div><div style="padding:2px; background:red; color:white; border-radius:3px;">5</div><div style="padding:2px; ">6</div><div style="padding:2px; ">7</div><div style="padding:2px; ">8</div><div style="padding:2px; ">9</div><div style="padding:2px; ">10</div><div style="padding:2px; ">11</div><div style="padding:2px; ">12</div><div style="padding:2px; ">13</div><div style="padding:2px; ">14</div><div style="padding:2px; ">15</div><div style="padding:2px; ">16</div><div style="padding:2px; ">17</div><div style="padding:2px; ">18</div><div style="padding:2px; ">19</div><div style="padding:2px; ">20</div><div style="padding:2px; ">21</div><div style="padding:2px; ">22</div><div style="padding:2px; ">23</div><div style="padding:2px; ">24</div><div style="padding:2px; ">25</div><div style="padding:2px; ">26</div><div style="padding:2px; ">27</div><div style="padding:2px; ">28</div><div style="padding:2px; ">29</div><div style="padding:2px; ">30</div><div style="padding:2px; ">31</div></div>
+                </div>
+            </div>
+
+            <!-- Chat Central -->
+            <div class="middle-section">
+                <div id="chat-window">
+                    <div id="messages">
+                        <div class="msg bot">המערכת עודכנה, אוראל. חדשות 14 עברו לפינה השמאלית למטה כדי להשאיר לך שטח עבודה נקי ורחב במרכז.</div>
+                    </div>
+                    <div class="input-area">
+                        <input type="text" id="userInput" placeholder="שלח הודעה למערכת...">
+                        <button class="send-btn" onclick="sendMsg()">שלח</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left Mini News -->
+            <div class="left-section">
+                <div class="news-mini">
+                    <div class="news-header">מבזקי ערוץ 14</div>
+                    <iframe src="./OREL ASAYAG _ Control Center v35_files/saved_resource.html" style="flex:1; border:none;" scrolling="yes"></iframe>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <marquee behavior="scroll" direction="right" scrollamount="4">
+               ● מבזקי 14 בזמן אמת ● לוח אור החיים מעודכן לטבריה ● ההתאחדות לכדורגל: עדכוני ליגת העל ● ברוך הבא, אוראל ●
+            </marquee>
+        </footer>
+    </div>
+</div>
+
+<script>
+    function start() {
+        setInterval(() => {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString('he-IL');
+        }, 1000);
+
+        const cal = document.getElementById('calendar-mini');
+        const days = Array(4).fill('').concat([...Array(31).keys()].map(i => i + 1));
+        cal.innerHTML += days.map(d => `<div style="padding:2px; ${d === 5 ? 'background:red; color:white; border-radius:3px;' : ''}">${d}</div>`).join('');
+    }
+
+    function sendMsg() {
+        const inp = document.getElementById('userInput');
+        if(!inp.value) return;
+        const d = document.createElement('div');
+        d.className = 'msg user'; d.innerText = inp.value;
+        document.getElementById('messages').appendChild(d);
+        inp.value = '';
+        document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
+    }
+</script>
+
+</body></html>
